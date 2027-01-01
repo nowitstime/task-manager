@@ -1,6 +1,8 @@
 # Better Windows Task Manager
 
-Plan: https://claude.ai/artifact/7SpD8dm6Hyj4wNSXzwtmo1
+A calmer task manager for Windows 11. It shows CPU, GPU, GPU memory, memory, network and drives at a glance, groups
+processes into the apps they belong to, and points out what is unusual. It runs beside Windows' own Task Manager and
+doesn't replace it.
 
 Build with `.\build.ps1` (needs the .NET 10 SDK). It writes to `app\` and runs the grouping tests.
 
