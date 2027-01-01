@@ -4,6 +4,11 @@ A calmer task manager for Windows 11. It shows CPU, GPU, GPU memory, memory, net
 processes into the apps they belong to, and points out what is unusual. It runs beside Windows' own Task Manager and
 doesn't replace it.
 
+GitHub builds and tests every change. To get a built copy, open the latest green run under
+[Actions](https://github.com/nowitstime/task-manager/actions/workflows/build.yml), sign in to GitHub, and download
+`BetterTaskManager` at the bottom. Unzip it and start `app\BetterTaskManager.exe`. It needs the
+[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+
 Build with `.\build.ps1` (needs the .NET 10 SDK). It writes to `app\` and runs the grouping tests.
 
 | Program | What it does |

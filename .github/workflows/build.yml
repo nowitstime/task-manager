@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      # The same script as on a PC. It also runs the tests, and fails if one does.
+      - name: Build and test
+        shell: pwsh
+        run: ./build.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BetterTaskManager
+          # The app folder and the tools folder stay side by side, because the helper's installer expects that.
+          path: |
+            app
+            tools/install-helper.ps1
+            !app/Tests.*
+            !app/**/*.pdb
+          if-no-files-found: error
