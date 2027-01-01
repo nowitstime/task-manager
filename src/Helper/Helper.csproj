@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Helper</AssemblyName>
+    <RootNamespace>TaskManager.Helper</RootNamespace>
+    <AssemblyTitle>Better Task Manager helper</AssemblyTitle>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reads the sensors, through the PawnIO driver. MPL-2.0. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+    <!-- Reads Windows' network and drive events. MIT. -->
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.8" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.*" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="..\Core\Core.csproj" /></ItemGroup>
+</Project>

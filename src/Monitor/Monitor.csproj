@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Monitor</AssemblyName>
+    <RootNamespace>TaskManager.Monitor</RootNamespace>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Core\Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <!-- Uses the SQLite that ships with Windows, so no database engine is bundled. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.*" />
+    <PackageReference Include="SQLitePCLRaw.bundle_winsqlite3" Version="2.*" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Everything build.ps1 writes
+/app/
+/build/
+
+# Kept on this PC only: the version before the rewrite, and pictures that show real apps
+/old-version/
+/pictures/
+
+# Saved readings, settings and logs
+*.db
+*.db-*
+*.db.*
+*.log
+/tools/open-speed-results.txt

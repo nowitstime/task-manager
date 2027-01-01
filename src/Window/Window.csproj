@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>BetterTaskManager</AssemblyName>
+    <RootNamespace>TaskManager.Window</RootNamespace>
+    <Nullable>enable</Nullable>
+    <!-- About the visual designer, which isn't used. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Only for the bare window, the clipboard and the text box. Everything in the window is drawn by Ui\. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Its names are the same as those in Ui\. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <Content Include="app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
